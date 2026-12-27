@@ -131,6 +131,7 @@
 	<haxelib name="hxvlc" version="2.3.5" if="VIDEOS_ALLOWED"/>
 	<haxelib name="hxdiscord_rpc" if="DISCORD_ALLOWED"/>
 	<haxelib name="flxanimate" version="git"/>
+<haxelib name="hxWebP" if="cpp || web" />
 
 	<!-- Disable Discord IO Thread -->
 	<haxedef name="DISCORD_DISABLE_IO_THREAD" if="hxdiscord_rpc" />
