@@ -130,22 +130,33 @@ class AssetLoader
 		#if MODS_ALLOWED
 		try
 		{
-			if (FileSystem.exists(path))
-				return BitmapData.fromFile(path);
-		}
-		catch (_:Dynamic)
+			#if MODS_ALLOWED
+	try
+	{
+		if (FileSystem.exists(path))
 		{
+			#if cpp
+			if (path.toLowerCase().endsWith('.webp'))
+				return WebP.getBitmapDataFromBytes(File.getBytes(path));
+			#end
+			return BitmapData.fromFile(path);
 		}
+	}
+	catch (_:Dynamic)
+	{
+	}
+	#end
+	try
+	{
+		#if cpp
+		if (path.toLowerCase().endsWith('.webp') && OpenFlAssets.exists(path))
+			return WebP.getBitmapDataFromBytes(OpenFlAssets.getBytes(path));
 		#end
-		try
-		{
-			if (OpenFlAssets.exists(path, IMAGE))
-				return OpenFlAssets.getBitmapData(path);
-		}
-		catch (_:Dynamic)
-		{
-		}
-		return null;
+		if (OpenFlAssets.exists(path, IMAGE))
+			return OpenFlAssets.getBitmapData(path, false);
+	}
+	catch (_:Dynamic)
+	{
 	}
 
 	public static function loadSound(path:String):Sound
