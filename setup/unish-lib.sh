@@ -77,6 +77,9 @@ haxelib git funkin.vis https://github.com/FunkinCrew/funkVis 22b1ce089dd924f15cd
 echo "[Audio Viz] grig.audio"
 haxelib git grig.audio https://gitlab.com/haxe-grig/grig.audio.git cbf91e2180fd2e374924fe74844086aab7891666 --quiet
 
+echo "[WebP] hxWebP"
+haxelib git hxWebP https://github.com
+
 echo "[Check libraries]"
 haxelib list
 
