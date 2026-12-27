@@ -577,10 +577,17 @@ class Paths
 		key = key.replace('\\', '/');
 		key = key.startsWith('images/') ? key : 'images/$key';
 		key = Language.getFileTranslation(key);
-		if (!key.endsWith('.png'))
-			key += '.png';
-		var bitmap:BitmapData = null;
-		var resolvedFile:String = getPath(key, IMAGE, parentFolder, true);
+		var rawKey:String = key.endsWith('.png') ? key.substr(0, key.length - 4) : (key.endsWith('.webp') ? key.substr(0, key.length - 5) : key);
+var bitmap:BitmapData = null;
+var resolvedFile:String = null;
+#if cpp
+var webpPath:String = getPath(rawKey + '.webp', IMAGE, parentFolder, true);
+if (fileExists(webpPath, IMAGE, true, parentFolder))
+    resolvedFile = webpPath;
+#end
+if (resolvedFile == null)
+    resolvedFile = getPath(rawKey + '.png', IMAGE, parentFolder, true);
+
 
 		if (!allowGPU)
 		{
